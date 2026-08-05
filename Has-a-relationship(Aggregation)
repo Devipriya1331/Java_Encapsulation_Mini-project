@@ -1,0 +1,80 @@
+class Security
+{
+	String name ;
+	int age;
+	double sal;
+	
+	public Security(String name , int age , double sal){
+		this.name = name;
+		this.age = age;
+		this.sal = sal;
+	}
+	
+	public void detailsOfSecurity(){
+		System.out.println("Security name:"+name);
+		System.out.println("Age:" + age);
+		System.out.println("Salary:"+sal);
+		System.out.println("*********************");
+	}
+}
+
+
+
+
+class Qspiders
+{
+	String branch , manager , city;
+	Security security;
+	
+	public Qspiders(String branch , String manager , String city ){
+				//L.I
+		this.branch = branch;
+		this.manager = manager;
+		this.city = city;
+	}
+		
+	public 	Qspiders(String branch , String manager , String city , Security security){
+				//L.I
+		this.branch = branch;
+		this.manager = manager;
+		this.city = city;
+		this.security = security;
+	}
+	
+	public void detailsOfQspiders(){
+		System.out.println("Branch : " + branch);
+		System.out.println("Manager : " + manager);
+		System.out.println("City : " + city);
+		
+		if(security != null) //Security guard is there
+		{
+			security.detailsOfSecurity();
+			return;
+		}
+		
+		else{
+			System.out.println("Security : Not hired");
+		}
+	}
+		
+		
+	
+}
+
+
+
+
+
+class QspidersSecurityProject 
+{
+	public static void main(String[] args) 
+	{
+		Security s = new Security("Mukesh" , 40 , 30000);
+		
+		Qspiders q1 = new Qspiders("Vadapalani" , "Harsha Sir" , "Chennai",s);
+		Qspiders q2 = new Qspiders("BTM" , "Pradeep Sir" , "Bangalore");
+		
+		q1.detailsOfQspiders();
+		q2.detailsOfQspiders();
+	}
+}

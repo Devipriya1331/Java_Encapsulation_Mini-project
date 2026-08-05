@@ -1,0 +1,309 @@
+import java.util.*;
+class Aadhar_project 
+{
+	//States
+	
+	public String name;
+	private String address;
+	private long aadharNo;
+	private long contact;
+	private char gender;
+	
+	public Aadhar_project(String name, String address,
+                          long aadharNo, long contact, char gender)
+    {
+        this.name = name;
+        this.address = address;
+        this.aadharNo = aadharNo;
+        this.contact = contact;
+        this.gender = gender;
+    }
+	
+	
+	//getter methods
+	
+	public String getName(){
+		return name;
+	}
+	
+	public String getAddress(){
+		return address;
+	}
+	
+	public long getAadhar_no(){
+		return aadharNo;
+	}
+	
+	public long getContact(){
+		return contact;
+	}
+	
+	public char getGender(){
+		return gender;
+	}
+	
+	
+	//setter methods
+	
+	public void setName(String name){
+		this.name = name;
+	}
+	
+	public void setAddress(String address){
+		this.address = address;
+	}
+	
+	public void setContact(long contact){
+		this.contact = contact;
+	}
+	
+	public void setGender(char gender){
+		this.gender = gender;
+	}
+
+}
+
+
+
+
+
+public class AadharUser
+{
+	static Scanner sc = new Scanner(System.in);
+	public static void main(String[] args) throws Exception{
+		
+		
+		Aadhar_project people[] = {
+			new Aadhar_project("Doraemon" , "Chennai" , 123456789012L , 9876543210L , 'M'), 		
+		    new Aadhar_project(" Nobita", "Coimbatore", 222233334444L, 9876543211L, 'F'),
+		    new Aadhar_project("Shizuka", "Madurai", 333344445555L, 9876543212L, 'M'),
+			new Aadhar_project("Gian", "Trichy", 444455556666L, 9876543213L, 'M'),
+			new Aadhar_project("Suneo", "Salem", 555566667777L, 9876543214L, 'M')
+			
+		};
+		
+		
+		boolean flag = true;
+		
+		while(flag){
+			
+			System.out.println("\t\t\t--------Welcome to Aadhar Portal---------");
+	
+			System.out.println("\t\t\t1. Get Info");
+			System.out.println("\t\t\t2. Set Info");
+			System.out.println("\t\t\t3. Exit");
+
+			System.out.print("\t\t\tEnter your choice here:");
+			int choice = sc.nextInt();
+			
+			switch (choice)
+			{
+			case 1 -> {
+				
+				boolean getterflag = true;
+				
+				while(getterflag){
+					
+					System.out.println("\t\t\t-----Get Info Page-----");
+					System.out.println("\t\t1. Doraemon");
+                    System.out.println("\t\t2. Nobita");
+                    System.out.println("\t\t3. Shizuka");
+                    System.out.println("\t\t4. Gian");
+                    System.out.println("\t\t5. Suneo");
+                    System.out.println("\t\t6. Exit");
+					
+                    System.out.println("\n\t\t----------------------------");
+
+                    System.out.print("\n\t\tEnter Choice : ");
+                    int person = sc.nextInt();
+					
+					switch (person)
+					{
+					case 1,2,3,4,5 -> {
+						
+						Aadhar_project p = people[person - 1];
+						
+						System.out.println("\t\t\t---------Aadhar details---------");
+						
+						System.out.println("Name: " + p.getName());
+						System.out.println("Address: " +p.getAddress());
+						System.out.println("Aadhar number : " + p.getAadhar_no());
+						System.out.println("Contact: " +p.getContact());
+						System.out.println("Gender: " +p.getGender());
+						
+					}
+					
+					case 6 ->{
+						getterflag = false;
+						System.out.println("Redirecting to the previous page......");
+						Thread.sleep(2000);
+					}
+					
+					default ->{
+						System.out.println("\t\t\tInvalid choice....... \n\t\t\tTry again");
+						
+					}
+					
+					}
+					
+				}//getter while
+			
+			}//Getter
+			
+			case 2 -> {
+				System.out.println("\t\t\t-----Set Info Page------");
+				
+				boolean setterflag = true;
+				
+				while(setterflag){
+					
+					  System.out.println("\t\t1. Doraemon");
+					  System.out.println("\t\t2. Nobita");
+					  System.out.println("\t\t3. Shizuka");
+					  System.out.println("\t\t4. Gian");
+				      System.out.println("\t\t5. Suneo");
+					  System.out.println("\t\t6. Exit");
+					  
+					  System.out.print("\t\t\tEnter your choice:");
+					  int person = sc.nextInt();
+					  
+					  if(person == 6){
+						setterflag = false;
+						System.out.println("\t\t\tReturning to main menu.........");
+						Thread.sleep(1000);
+						continue;
+					  }
+					  
+					     if(person < 1 || person > 5)
+                        {
+                            System.out.println("\t\tInvalid Choice!");
+                            continue;
+                        }
+
+                        Aadhar_project p = people[person - 1];
+						
+					  
+						  
+						  System.out.print("\t\t\tEnter registered contact number:");
+						  long userContact = sc.nextLong();
+						  
+						  Thread.sleep(2000);
+						  
+						  if (p.getContact() == userContact)
+						  {
+							  int sys_otp = (int)(Math.random()*9999+9999);
+							  System.out.println("\t\t\tGenerated OTP : " + sys_otp);
+							  
+							  System.out.print("\t\t\tEnter otp here:");
+							  int user_otp = sc.nextInt();
+							  
+							  Thread.sleep(1000);
+							  
+							  if(sys_otp == user_otp){
+								System.out.println("\t\t\tVerification success...!");
+	  
+							   
+							   boolean editflag = true;
+							   
+							   while(editflag){
+								   
+								    System.out.println("\n\t\t------ EDIT MENU ------");
+									System.out.println("\t\t1. Name");
+									System.out.println("\t\t2. Address");
+									System.out.println("\t\t3. Contact");
+									System.out.println("\t\t4. Gender");
+									System.out.println("\t\t5. Exit");
+							   
+								    System.out.print("Enter Choice : ");
+									int input = sc.nextInt();
+								   
+							   switch (input)
+							   {
+							   case 1 -> {
+								   System.out.print("\t\t\tEnter New name: " );
+								   p.setName(sc.next());
+								   
+								   System.out.println("\t\t\tProcessing.....");
+								   Thread.sleep(1000);
+								   
+								   System.out.println("\t\t\tName Updated Successfully.");
+							   }//name
+							   
+							   
+							   case 2 -> {
+								   System.out.print("\t\t\tEnter New Address: " );
+								   p.setAddress(sc.next());
+								   
+								   System.out.println("\t\t\tProcessing.....");
+								   Thread.sleep(1000);
+								   
+								   System.out.println("\t\t\t Address Updated Successfully.");
+							   }//Address
+							   
+							   case 3 -> {
+									System.out.print("\t\t\tEnter New Contact: " );
+								   p.setContact(sc.nextLong());
+								   
+								   System.out.println("\t\t\tProcessing.....");
+								   Thread.sleep(1000);
+								   
+								   System.out.println("\t\t\tContact Updated Successfully.");
+							   }//Contact
+							   
+							   case 4 -> {
+									System.out.print("\t\t\tEnter New Gender: " );
+								   p.setGender(sc.next().charAt(0));
+								   
+								   System.out.println("\t\t\tProcessing.....");
+								   Thread.sleep(1000);
+								   
+								   System.out.println("\t\t\tGender Updated Successfully.");
+							   }//Gender
+							   
+							   case 5 -> {
+								   editflag = false;
+								System.out.println("\t\t\tRedirecting to previous page.......");
+								Thread.sleep(2000);
+							   }//exit
+							   
+							   default -> {System.out.println("Invalid choice...\n\t\t\tTry again.....");}
+							   
+							   }
+							  
+							}
+								
+							  
+						  }
+							  
+							  else{
+								System.out.println("\t\t\tValidation failed!...\n\t\t\tTry again......");
+							  }
+							  
+						  } 
+						  
+						else{
+							System.out.println("\t\t\tValidation failed.");
+						  }
+						
+					  
+					  
+					
+				}//while setter
+				
+				
+			}//setter
+			
+			case 3 -> {
+				 flag = false;
+                    System.out.println("\nThank You for using Aadhar Portal...");
+			} //Exit
+			
+			default -> {
+				System.out.println("\t\t\tInvalid choice...!");
+				System.out.println("\t\t\tTry again.......");
+			}
+			
+		}//switch
+		}
+	}
+}
